@@ -36,12 +36,7 @@ class Homebrew_info_controller extends Module_controller
 
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $sql = "SELECT homebrew_version, homebrew_noanalytics_this_run, core_tap_head, core_tap_origin, core_tap_last_commit, core_cask_tap, head, last_commit, origin, homebrew_bottle_domain, homebrew_cellar, homebrew_prefix, homebrew_repository, homebrew_git_config_file, homebrew_ruby, homebrew_cask_opts, homebrew_make_jobs, command_line_tools, cpu, git, clang, curl, java, perl, python, ruby, x11, xcode, macos, rosetta_2, homebrew_outdated_count, homebrew_outdated_packages, homebrew_needs_update
+$sql = "SELECT homebrew_version, homebrew_noanalytics_this_run, core_tap_head, core_tap_origin, core_tap_last_commit, core_cask_tap, head, last_commit, origin, homebrew_bottle_domain, homebrew_cellar, homebrew_prefix, homebrew_repository, homebrew_git_config_file, homebrew_ruby, homebrew_cask_opts, homebrew_make_jobs, command_line_tools, cpu, git, clang, curl, java, perl, python, ruby, x11, xcode, macos, rosetta_2, homebrew_outdated_count, homebrew_outdated_packages, homebrew_needs_update
                         FROM homebrew_info 
                         WHERE serial_number = ?";
 
@@ -96,12 +91,7 @@ class Homebrew_info_controller extends Module_controller
     {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $sql = "SELECT homebrew_version as label, COUNT(*) as count 
+$sql = "SELECT homebrew_version as label, COUNT(*) as count 
                 FROM homebrew_info 
                 LEFT JOIN reportdata USING (serial_number)
                 ".get_machine_group_filter()."
@@ -130,12 +120,7 @@ class Homebrew_info_controller extends Module_controller
     {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $sql = "SELECT 
+$sql = "SELECT 
                     SUM(CASE WHEN homebrew_needs_update = 1 THEN 1 ELSE 0 END) as needs_update,
                     SUM(CASE WHEN homebrew_needs_update = 0 THEN 1 ELSE 0 END) as up_to_date
                 FROM homebrew_info 
@@ -170,12 +155,7 @@ class Homebrew_info_controller extends Module_controller
     {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $sql = "SELECT 
+$sql = "SELECT 
                     SUM(CASE WHEN homebrew_outdated_count = 0 THEN 1 ELSE 0 END) as no_outdated,
                     SUM(CASE WHEN homebrew_outdated_count > 0 AND homebrew_outdated_count <= 5 THEN 1 ELSE 0 END) as some_outdated,
                     SUM(CASE WHEN homebrew_outdated_count > 5 THEN 1 ELSE 0 END) as many_outdated
@@ -203,12 +183,7 @@ class Homebrew_info_controller extends Module_controller
     {
         $obj = new View();
 
-        if (! $this->authorized()) {
-            $obj->view('json', array('msg' => 'Not authorized'));
-            return;
-        }
-
-        $sql = "SELECT 
+$sql = "SELECT 
                     SUM(CASE WHEN homebrew_outdated_count = 0 THEN 1 ELSE 0 END) as no,
                     SUM(CASE WHEN homebrew_outdated_count > 0 THEN 1 ELSE 0 END) as yes
                 FROM homebrew_info 

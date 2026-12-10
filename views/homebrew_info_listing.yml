@@ -1,4 +1,4 @@
-i18n_title: homebrew_info.clienttitle
+i18n_title: homebrew_info.reporttitle
 js_link: module/homebrew_info/js/homebrew_info
 not_null_column: homebrew_info.homebrew_version
 table:

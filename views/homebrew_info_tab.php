@@ -1,5 +1,5 @@
 <div id="homebrew_info-tab"></div>
-<h2><span data-i18n="homebrew_info.clienttitle"></span></h2>
+<h2 data-i18n="homebrew_info.clienttitle"></h2>
 <div id="homebrew_info-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
 
