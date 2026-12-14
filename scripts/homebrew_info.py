@@ -1,6 +1,5 @@
 #!/usr/local/munkireport/munkireport-python3
 
-# Version: 1.8 - Skip brew when Xcode/CLT is missing; filesystem fallback without CLT popup
 VERSION = '1.8'
 
 import subprocess
@@ -199,9 +198,6 @@ def get_brew_info(brew):
     
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
 
-    # Ensure cache directory exists
-    if not os.path.exists(cachedir):
-        os.makedirs(cachedir)
 
     if not developer_dir_has_clang():
         print("Skipping brew config (no usable Xcode/CLT) - using filesystem")
@@ -624,9 +620,6 @@ def main():
     
     if not brew or not os.path.isfile(brew):
         # Create empty plist if Homebrew is not installed
-        cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
-        if not os.path.exists(cachedir):
-            os.makedirs(cachedir)
         output_plist = os.path.join(cachedir, 'homebrew_info.plist')
         try:
             with open(output_plist, 'wb') as fp:
@@ -642,9 +635,6 @@ def main():
             # If result is empty (e.g., due to missing user), try basic detection
             if not result:
                 print("Full detection failed, trying basic detection")
-                cachedir = os.path.dirname(os.path.realpath(__file__)) + '/cache'
-                if not os.path.exists(cachedir):
-                    os.makedirs(cachedir)
                 result = get_basic_homebrew_info(cachedir, brew)
                 
                 # If basic detection also failed, provide minimal data
@@ -680,9 +670,6 @@ def main():
                 result = {}
 
     # Write results to cache (always write, even if empty)
-    cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
-    if not os.path.exists(cachedir):
-        os.makedirs(cachedir)
     
     output_plist = os.path.join(cachedir, 'homebrew_info.plist')
     try:
