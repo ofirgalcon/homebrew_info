@@ -36,10 +36,11 @@ $(document).on('appReady', function(){
                     var count = d[prop];
                     var labelClass = 'label-success';
                     var displayText = '';
+                    var useLabel = true;
                     
-                    // Handle NULL, empty, or invalid values
+                    // Handle NULL, empty, or invalid values — plain Unknown (no colour)
                     if (count === null || count === '' || count === 'null' || count === 'NULL' || isNaN(count)) {
-                        labelClass = 'label-warning';
+                        useLabel = false;
                         displayText = i18n.t('unknown');
                     } else {
                         count = parseInt(count) || 0;
@@ -50,7 +51,10 @@ $(document).on('appReady', function(){
                         }
                     }
                     
-                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td><span class="label '+labelClass+'">'+displayText+'</span></td></tr>';
+                    var cell = useLabel
+                        ? '<span class="label '+labelClass+'">'+displayText+'</span>'
+                        : displayText;
+                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+cell+'</td></tr>';
                 } else if(prop == 'homebrew_outdated_packages'){
                     // Format outdated packages list
                     var packages = d[prop];
