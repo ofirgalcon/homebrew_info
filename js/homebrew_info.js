@@ -14,7 +14,7 @@ var formatHomebrewBoolean = function(col, row) {
             value = '<span class="label label-danger">' + i18n.t('no') + '</span>';
             break;
         default:
-            value = '<span class="label label-warning">' + i18n.t('unknown') + '</span>';
+            value = i18n.t('unknown');
     }
 
     cell.html(value);
@@ -49,7 +49,7 @@ var formatHomebrewNeedsUpdate = function(col, row) {
             value = '<span class="label label-success">' + i18n.t('no') + '</span>';
             break;
         default:
-            value = '<span class="label label-warning">' + i18n.t('unknown') + '</span>';
+            value = i18n.t('unknown');
     }
 
     cell.html(value);
@@ -62,7 +62,7 @@ var formatHomebrewOutdatedCount = function(col, row) {
 
     // Handle NULL, empty, or invalid values
     if (value === '' || value === 'null' || value === 'NULL' || isNaN(value)) {
-        value = '<span class="label label-warning">' + i18n.t('unknown') + '</span>';
+        value = i18n.t('unknown');
         cell.html(value);
         return;
     }
