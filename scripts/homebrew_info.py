@@ -1,7 +1,5 @@
 #!/usr/local/munkireport/munkireport-python3
 
-VERSION = '1.8'
-
 import subprocess
 import os
 import plistlib
