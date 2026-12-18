@@ -24,54 +24,33 @@ $(document).on('appReady', function(){
 
                 // Format booleans with success/danger labels
                 } else if(prop == 'homebrew_noanalytics_this_run' && d[prop] == 1){
-                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td><span class="label label-success">'+i18n.t('yes')+'</span></td></tr>';
+                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+i18n.t('yes')+'</td></tr>';
                 } else if(prop == 'homebrew_noanalytics_this_run' && d[prop] == 0){
-                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td><span class="label label-danger">'+i18n.t('no')+'</span></td></tr>';
+                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+i18n.t('no')+'</td></tr>';
                 } else if(prop == 'homebrew_needs_update' && d[prop] == 1){
-                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td><span class="label label-danger">'+i18n.t('yes')+'</span></td></tr>';
+                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+i18n.t('yes')+'</td></tr>';
                 } else if(prop == 'homebrew_needs_update' && d[prop] == 0){
-                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td><span class="label label-success">'+i18n.t('no')+'</span></td></tr>';
+                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+i18n.t('no')+'</td></tr>';
                 } else if(prop == 'homebrew_outdated_count'){
-                    // Format outdated count with success/warning/danger based on count
                     var count = d[prop];
-                    var labelClass = 'label-success';
                     var displayText = '';
-                    var useLabel = true;
-                    
-                    // Handle NULL, empty, or invalid values — plain Unknown (no colour)
                     if (count === null || count === '' || count === 'null' || count === 'NULL' || isNaN(count)) {
-                        useLabel = false;
                         displayText = i18n.t('unknown');
                     } else {
-                        count = parseInt(count) || 0;
-                        displayText = count.toString();
-                        
-                        if (count > 0) {
-                            labelClass = count <= 5 ? 'label-warning' : 'label-danger';
-                        }
+                        displayText = (parseInt(count) || 0).toString();
                     }
-                    
-                    var cell = useLabel
-                        ? '<span class="label '+labelClass+'">'+displayText+'</span>'
-                        : displayText;
-                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+cell+'</td></tr>';
+                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+displayText+'</td></tr>';
                 } else if(prop == 'homebrew_outdated_packages'){
-                    // Format outdated packages list
                     var packages = d[prop];
                     var displayText = packages;
-                    var labelClass = 'label-success';
-                    
                     if (packages && packages !== 'None' && packages !== '' && packages !== 'null') {
-                        labelClass = 'label-warning';
-                        // Truncate long lists for display
                         if (packages.length > 100) {
                             displayText = packages.substring(0, 100) + '...';
                         }
                     } else {
                         displayText = i18n.t('no');
                     }
-                    
-                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td><span class="label '+labelClass+'">'+displayText+'</span></td></tr>';
+                    rows = rows + '<tr><th>'+i18n.t('homebrew_info.'+prop)+'</th><td>'+displayText+'</td></tr>';
 
                 // Format text values with proper capitalization
                 } else if(prop == 'rosetta_2' || prop == 'command_line_tools' || prop == 'cpu' || prop == 'git' || prop == 'clang' || prop == 'curl' || prop == 'xcode' || prop == 'macos' || prop == 'java' || prop == 'perl' || prop == 'python' || prop == 'ruby' || prop == 'x11') {
